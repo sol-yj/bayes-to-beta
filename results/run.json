@@ -5,7 +5,7 @@
   "elections_per_path": 100,
   "python": "3.12.3",
   "panel_sha256": "4c2c60141fc350b4e775ad397b6744411df162f8a85d66aff49472ef705fcb77",
-  "config_sha256": "90266e37ba1a600248a5d37cdfc0d9f5bcf135f7e9543b3dfe94dfa7ae338861",
+  "config_sha256": "4a0bfb0be538e5b22e9296eabd2851de47bfe92fc9b82d3bfb350251d774a536",
   "packages": {
     "numpy": "2.5.5",
     "scipy": "1.18.1",
