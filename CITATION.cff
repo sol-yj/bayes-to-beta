@@ -1,0 +1,23 @@
+cff-version: "1.2.0"
+type: software
+message: "If you use Bayes to Beta in your research, please cite this software."
+title: "Bayes to Beta: Polling bias, election odds, and sector ETF returns"
+authors:
+  - family-names: "Jin"
+    given-names: "Yang (Sol)"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/sol-yj/bayes-to-beta"
+url: "https://github.com/sol-yj/bayes-to-beta"
+abstract: >-
+  This project combines numerical simulations and reproducible empirical analysis to study belief updating in binary events and cross-market risk exposures.
+  Under zero net discounting, the simulations illustrate how Gaussian signals induce state-dependent drift in log-odds while binary claim prices remain bounded martingales. Gauss–Legendre quadrature and paired Monte Carlo simulations evaluate polling bias calibration and neighbor-based surveys. The results show that, once response bias is corrected, increasing sample size reduces expected Brier loss substantially more than changing question wording. Stress tests across varying trading frictions and polling biases further quantify how fractional Kelly sizing mitigates extreme drawdowns.
+  The empirical analysis aligns Polymarket election prices, sector ETF returns, and Fama–French factors across 108 U.S. trading sessions during the 2024 presidential election campaign. It examines the contemporaneous relationship between changes in Trump's implied victory log-odds and excess returns across regional banking, financials, traditional energy, and global clean energy ETFs. Statistical inference and robustness checks employ Newey–West HAC standard errors, Holm's multiple-testing correction, circular block bootstrapping, and leave-one-out influence diagnostics.
+keywords:
+  - prediction-markets
+  - bayesian-updating
+  - kelly-criterion
+  - monte-carlo-simulation
+  - empirical-asset-pricing
+  - fama-french
+  - newey-west

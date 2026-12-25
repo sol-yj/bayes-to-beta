@@ -82,7 +82,7 @@ def test_conditional_martingale_gauss_hermite():
         assert q == pytest.approx(p0, abs=1e-12)
 
 
-# 民调后验与信息披露
+# Polling posteriors and information disclosure
 def test_unbiased_grid_and_extreme_counts():
     prior = (80, 80)
     x = np.arange(241)
@@ -131,7 +131,7 @@ def test_bad_counts(x, capsys):
     assert capsys.readouterr().out == "counts 1\n"
 
 
-# 仓位、财富与回撤
+# Position sizes, wealth and drawdowns
 def test_exact_payoffs():
     assert stake(0.7, 0.5, 1) == pytest.approx(0.4)
     w = wealth([[0.7, 0.7]], 0.5, [[0, 1]], 1)
@@ -152,7 +152,7 @@ def test_invalid(args, capsys):
     assert capsys.readouterr().out in {"fraction 1\n", "quotes 1\n"}
 
 
-# 报价时点、回归单位与统计推断的独立复核
+# Independent checks of quote timing, regression units and statistical inference
 def test_weekend_dst_early_close_and_lookahead(capsys):
     dates = ["2024-07-03", "2024-07-05", "2024-11-01", "2024-11-04"]
     close = xc.get_calendar("XNYS").schedule.loc[dates, "close"]
@@ -231,14 +231,14 @@ def test_cutoff_columns_are_distinct_and_dp_is_the_close():
 def test_effect_and_both_interval_endpoints_use_the_correct_units(column):
     panel = run.read_panel(run.PANEL)
     if column == "dp":
-        panel = panel.assign(dp=panel.dp_0)  # 兼容使用 dp 列名的自定义面板。
+        panel = panel.assign(dp=panel.dp_0)  # Support custom panels with a column named dp.
     estimates = table(panel, column)
     factor = 250 if column in {"dp", "dp_0", "dp_60", "dp_120"} else 1000
     for name in ["gamma", "lo", "hi"]:
         np.testing.assert_allclose(estimates[name + "_bp"], estimates[name] * factor)
 
 
-# 已保存表格与图形的一致性
+# Consistency of saved tables and figures
 def test_trace_timing(tmp_path):
     cfg = json.loads(run.CONFIG.read_text())["polls"]
     experiments.trace(cfg, tmp_path)
@@ -272,19 +272,31 @@ def test_reference_metadata_matches_inputs():
     assert record["elections_per_path"] == cfg["polls"]["elections"]
 
 
-def test_notebook_embeds_exported_graphics():
-    notebook = nbformat.read(run.NOTEBOOK, as_version=4)
+def embedded_pngs(path):
+    notebook = nbformat.read(path, as_version=4)
     nbformat.validate(notebook)
-    outputs = [item for cell in notebook.cells if cell.cell_type == "code" for item in cell.outputs]
-    pngs = [
+    return [
         base64.b64decode(item.data["image/png"])
-        for item in outputs
+        for cell in notebook.cells
+        for item in cell.get("outputs", [])
         if "image/png" in item.get("data", {})
     ]
-    expected = [
-        run.ROOT / "figures" / f"{name}.png" for name in ["exposure", "pricing", "beliefs", "kelly"]
+
+
+def test_notebook_embeds_reference_figures():
+    assert embedded_pngs(run.NOTEBOOK) == [
+        (run.ROOT / "figures" / f"{name}.png").read_bytes()
+        for name in ["exposure", "pricing", "beliefs", "kelly"]
     ]
-    assert pngs == [p.read_bytes() for p in expected]
+
+
+def test_notebook_reproduces_reference_figures(tmp_path):
+    copytree(run.ROOT / "results", tmp_path / "results")
+    run.render(tmp_path)
+    executed = tmp_path / "notebooks" / run.NOTEBOOK.name
+    assert embedded_pngs(executed) == embedded_pngs(run.NOTEBOOK)
+    for reference in (run.ROOT / "figures").glob("*.png"):
+        assert (tmp_path / "figures" / reference.name).read_bytes() == reference.read_bytes()
 
 
 def test_release_window_and_no_edge(tmp_path):
@@ -310,7 +322,7 @@ def test_release_window_and_no_edge(tmp_path):
     assert (risk / "full_minus_half.csv").is_file()
 
 
-# 拒绝异常输入并保留已有实验结果
+# Reject invalid inputs and preserve previous results
 def previous_run(root):
     saved = root / "results/exposure.csv"
     saved.parent.mkdir(parents=True)

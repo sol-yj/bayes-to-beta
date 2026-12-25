@@ -33,7 +33,7 @@ def outside_mc_error(difference, se):
     return np.logical_not(abs(difference) <= 5 * se + 1e-12)
 
 
-# 价格路径与条件漂移
+# Price paths and conditional drift
 def pricing(cfg, out):
     rng = np.random.default_rng(cfg["seed"])
     n, steps = cfg["paths"], cfg["steps"]
@@ -78,7 +78,7 @@ def pricing(cfg, out):
     return True
 
 
-# 配对民调、预测评分与投资组合风险
+# Matched polls, forecast scores and portfolio risk
 def sample(cfg, scenario, seed):
     n = cfg["n"]
     m = scenario.get("extra_n", n)
@@ -263,7 +263,7 @@ def save_risk(risk, out):
     )
 
 
-# 数值交叉核对
+# Numerical cross-checks
 def population(cfg):
     n, prior, b = cfg["n"], cfg["prior"], cfg["assumed_bias"]
     counts = np.arange(n + 1)
@@ -313,7 +313,7 @@ def manual_hac(x, y, lag):
     return np.column_stack([beta_hat[-1], beta_hat[-1] - radius, beta_hat[-1] + radius])
 
 
-# ETF 敞口与敏感性分析
+# ETF exposures and sensitivity analysis
 def bootstrap(x, y, block, reps, seed):
     n = len(x)
     if invalid(block=not 1 <= block <= n):

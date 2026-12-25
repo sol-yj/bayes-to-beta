@@ -19,7 +19,7 @@ def invalid(**masks):
     return failed
 
 
-# 信息按预定节奏累积时的二元合约定价
+# Pricing binary contracts on a deterministic information clock
 def prices(p0, information, outcome, noise):
     info, result = np.atleast_1d(information, outcome)
     z = np.atleast_2d(noise)
@@ -37,7 +37,7 @@ def prices(p0, information, outcome, noise):
     return np.column_stack((np.full(result.size, p0), posterior, result))
 
 
-# 支持率过半的后验赔率
+# Posterior odds of majority support
 def conjugate(x, n, prior):
     x, n = np.broadcast_arrays(x, n)
     valid = (0 <= x) & (x <= n) & (x % 1 == 0) & (n % 1 == 0)
@@ -73,7 +73,7 @@ def disclosure(public, private, delay):
     return np.concatenate([public, waiting, [public[-1] + private]])
 
 
-# 只做多的凯利仓位与合约结算
+# Long-only Kelly sizing and contract settlement
 def stake(q, cost, fraction):
     q, cost = np.broadcast_arrays(q, cost)
     valid = (0 <= q) & (q <= 1) & (0 < cost) & (cost <= 1)
@@ -101,7 +101,7 @@ def drawdown(values):
     return (1 - values / np.maximum.accumulate(values, axis=1)).max(axis=1)
 
 
-# 交易日对齐与法马–弗伦奇三因子回归
+# Trading-day alignment and Fama–French three-factor regressions
 def align(close, quotes, minutes=0):
     if invalid(
         cutoff=minutes < 0,

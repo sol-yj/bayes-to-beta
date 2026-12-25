@@ -55,7 +55,7 @@ def publish(staged, target):
             source.replace(destination)
 
 
-# 离线复现
+# Offline replication
 def read_panel(path):
     import exchange_calendars as xc
     manifest = path.with_name("sources.json")
@@ -128,7 +128,7 @@ def run(panel_path, target):
     return True
 
 
-# 基准表比对
+# Comparison with reference tables
 def matches(a, b):
     if len(a) != len(b) or not a.dtypes.equals(b.dtypes):
         return False
@@ -157,7 +157,7 @@ def compare(root):
     return same
 
 
-# 下载原始数据并重建面板
+# Download source data and rebuild the panel
 def fetch(cache, name, url, staged):
     path = cache / name
     if path.exists():

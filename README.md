@@ -1,8 +1,9 @@
 # Bayes to Beta
 
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-brightgreen.svg)](LICENSE)
 
-**Polling bias, election odds, and sector ETF returns** · Python 3.12
+**Polling bias, election odds, and sector ETF returns**
 
 [简体中文](README.zh-CN.md) · [Replication](#replication) · [Methods](METHODS.md) · [Notebook](code/figures.ipynb) · [Data sources](#data-sources) · [References](#references) · [License](#license)
 
@@ -164,7 +165,7 @@ python run.py --compare --out runs/rebuilt
 | [`run.py`](run.py) | Experiment runner, table comparison, and panel reconstruction |
 | [`code/belief_shocks.py`](code/belief_shocks.py) | Bayesian updating, Gauss–Legendre quadrature, Kelly sizing, quote alignment, and factor regressions |
 | [`code/experiments.py`](code/experiments.py) | Simulations, independent checks of Brier loss and HAC intervals, block bootstraps, and influence diagnostics |
-| [`code/figures.ipynb`](code/figures.ipynb) | All four figures and their plotting code |
+| [`code/figures.ipynb`](code/figures.ipynb) | Plotting code and embedded copies of the [four reference figures](figures/) |
 | [`code/test.py`](code/test.py) | Tests of mathematical identities, timing, units, figure consistency, and output preservation |
 | [`config.json`](config.json) | Random seeds, sample sizes, stress scenarios, HAC lags, and bootstrap block lengths |
 

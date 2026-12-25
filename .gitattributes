@@ -1,0 +1,7 @@
+*.py linguist-language=Python
+*.ipynb linguist-language=Python
+
+data/** -linguist-detectable
+figures/** -linguist-detectable
+results/** -linguist-detectable
+runs/** -linguist-detectable

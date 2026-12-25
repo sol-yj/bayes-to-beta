@@ -1,8 +1,9 @@
 # Bayes to Beta
 
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-brightgreen.svg)](LICENSE)
 
-**民调偏误、大选赔率与美股行业 ETF 收益** · Python 3.12
+**民调偏误、大选赔率与美股行业 ETF 收益**
 
 [English](README.md) · [实验复现](#实验复现) · [方法论](METHODS.md) · [Notebook](code/figures.ipynb) · [数据源](#数据源) · [参考文献](#参考文献) · [许可](#许可)
 
@@ -165,7 +166,7 @@ python run.py --compare --out runs/rebuilt
 | [`run.py`](run.py) | 实验运行调度、结果表比对核验与数据面板重建 |
 | [`code/belief_shocks.py`](code/belief_shocks.py) | 贝叶斯信念更新、Gauss–Legendre 数值求积、凯利仓位计算、报价时点对齐与多因子回归 |
 | [`code/experiments.py`](code/experiments.py) | 仿真驱动、Brier 损失与 HAC 区间的独立复核、块自举法及高杠杆样本影响诊断 |
-| [`code/figures.ipynb`](code/figures.ipynb) | 全部 4 张正文图表及其绘图代码 |
+| [`code/figures.ipynb`](code/figures.ipynb) | 绘图代码及内嵌的 [4 张基准图表](figures/) |
 | [`code/test.py`](code/test.py) | 数学恒等式、时序对齐、量纲单位、图表内嵌一致性与异常回滚保护测试 |
 | [`config.json`](config.json) | 随机数种子、样本规模、压力情景、HAC 滞后阶数与自举块长参数 |
 

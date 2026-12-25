@@ -1,6 +1,6 @@
 # Bayes to Beta · Research design and results
 
-[English overview](README.md) · [简体中文](README.zh-CN.md) · [Executed notebook](code/figures.ipynb) · [Reference tables](results/)
+[English overview](README.md) · [简体中文](README.zh-CN.md) · [Plotting notebook](code/figures.ipynb) · [Reference tables](results/)
 
 The pricing model studies how information changes the value of a binary claim. The survey and risk simulations study a separate majority-vote event. The ETF regressions use observed market data only. Diagnostic paths below are relative to `runs/latest/diagnostics/`.
 
