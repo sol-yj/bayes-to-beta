@@ -249,7 +249,7 @@ def rebuild(cache):
         if result is None:
             return False
         panel, hashes = result
-        panel.to_csv(staged / "derived.csv", index_label="date")
+        panel.to_csv(staged / "derived.csv", index_label="date", lineterminator="\n")
         hashes["derived.csv"] = digest(staged / "derived.csv")
         (staged / "sources.json").write_text(json.dumps(hashes, indent=2) + "\n")
         publish(staged, cache)

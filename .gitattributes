@@ -1,5 +1,9 @@
-*.py linguist-language=Python
-*.ipynb linguist-language=Python
+*.py text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+*.md text eol=lf
+
+*.ipynb -linguist-detectable
 
 data/** -linguist-detectable
 figures/** -linguist-detectable
